@@ -194,6 +194,25 @@ class Database extends Config
     {
         parent::__construct();
 
+        // Load config/koneksi.php if it exists to ease database configuration on hosting
+        $koneksiPath = ROOTPATH . 'config/koneksi.php';
+        if (file_exists($koneksiPath)) {
+            // Isolate scope by including within closure or directly
+            include $koneksiPath;
+            if (isset($host)) {
+                $this->default['hostname'] = $host;
+            }
+            if (isset($user)) {
+                $this->default['username'] = $user;
+            }
+            if (isset($pass)) {
+                $this->default['password'] = $pass;
+            }
+            if (isset($db)) {
+                $this->default['database'] = $db;
+            }
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.

@@ -74,7 +74,7 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             // Daftarkan 'auth' di sini agar mengecek login sebelum buka halaman apa pun
-            'auth' => ['except' => ['auth/*', 'login', '/']], 
+            // 'auth' => ['except' => ['auth/*', 'login', '/']], 
         ],
         'after' => [
             // 'toolbar',

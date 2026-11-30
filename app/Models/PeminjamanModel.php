@@ -7,6 +7,19 @@ use CodeIgniter\Model;
 class PeminjamanModel extends Model
 {
     protected $table            = 'peminjaman';
-    protected $primaryKey       = 'id_pinjam'; // Sesuai DB Anda
-    protected $allowedFields    = ['nama_siswa', 'kelas', 'id_buku', 'status', 'tgl_pinjam', 'tgl_kembali', 'id_user'];
+    protected $primaryKey       = 'id_pinjam';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+
+    protected $allowedFields = [
+        'id_user',
+        'id_buku',
+        'nama_siswa',
+        'kelas',
+        'status',
+        'tgl_pinjam',
+        'tgl_kembali',
+        'tgl_realisasi',
+        'denda'
+    ];
 }
